@@ -17,7 +17,7 @@ function MovieCard({
       </div>
       <div className="buttons">
         <button
-          onClick={() => {
+          onClick={(e) => {
             e.stopPropagation();
             onDelete(id);
           }}
@@ -26,15 +26,16 @@ function MovieCard({
           Delete
         </button>
         <button
-          onClick={() =>
+          onClick={(e) => {
+            e.stopPropagation();
             onEdit({
               id,
               title,
               description,
               posterURL,
               rating,
-            })
-          }
+            });
+          }}
           className="btn btn-danger"
         >
           Edit
